@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Wireframe] Bảng quản trị</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #ffffff;
+    --bg-1: #ffffff;
+    --bg-2: #f5f5f5;
+    --bg-3: #ebebeb;
+    --bg-hover: #f0f0f0;
+    --border-1: #d4d4d4;
+    --border-2: #b0b0b0;
+    --border-3: #888888;
+    --text-1: #111111;
+    --text-2: #444444;
+    --text-3: #888888;
+    --text-4: #aaaaaa;
+    --accent: #333333;
+    --accent-bg: #ebebeb;
+    --info: #555555;
+    --info-bg: #ebebeb;
+    --success: #444444;
+    --success-bg: #ebebeb;
+    --warning: #666666;
+    --warning-bg: #ebebeb;
+    --danger: #333333;
+    --danger-bg: #ebebeb;
+    --purple: #555555;
+    --purple-bg: #ebebeb;
+    --teal: #555555;
+    --teal-bg: #ebebeb;
+    --coral: #555555;
+    --coral-bg: #ebebeb;
+    --pink: #555555;
+    --pink-bg: #ebebeb;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e8e8e8;
+    color: var(--text-1);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Wireframe badge */
+  .wf-badge {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 9999;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border: 1.5px dashed var(--border-2);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 32px 40px 80px;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    height: 200px;
+    border-radius: var(--radius-lg);
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1.5px solid var(--border-1);
+  }
+  /* cross-hatch fill = wireframe convention */
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(0,0,0,0.03) 10px,
+        rgba(0,0,0,0.03) 11px
+      );
+  }
+  .header-shield {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e8e8e8;
+    border: 1.5px solid var(--border-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--text-3);
+    margin-bottom: 14px;
+    z-index: 1;
+  }
+  .header-title {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0;
+    z-index: 1;
+    color: var(--text-1);
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+  }
+  .stat-card:hover { border-color: var(--border-2); }
+  .stat-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--text-3);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+  }
+  .stat-delta {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 5px;
+  }
+  .stat-delta.muted { color: var(--text-4); }
+  .stat-delta.warn  { color: var(--text-3); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    background: #fff;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text-2); border-color: var(--border-2); }
+  .tab.is-active {
+    border-color: var(--text-1);
+    color: var(--text-1);
+    background: #fff;
+    font-weight: 500;
+  }
+  .tab i { font-size: 15px; }
+
+  /* Section card */
+  .section {
+    background: #fff;
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .section-header { margin-bottom: 18px; }
+  .section-title {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-3);
+    margin: 5px 0 0;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+  .search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: var(--text-4);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px 0 36px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    background: #fff;
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search input:focus { border-color: var(--border-3); }
+  .search input::placeholder { color: var(--text-4); }
+
+  select, input[type="text"], input[type="email"], textarea {
+    background: #fff;
+    border: 1.5px solid var(--border-1);
+    color: var(--text-1);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--border-3); }
+  select { height: 36px; padding-right: 28px; appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-2);
+    background: #fff;
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--border-3); }
+  .btn:active { transform: scale(0.98); }
+  .btn.ghost { background: transparent; border-color: var(--border-1); }
+  .btn.ghost:hover { background: var(--bg-2); }
+  .btn.primary {
+    background: var(--text-1);
+    color: #fff;
+    border-color: var(--text-1);
+  }
+  .btn.primary:hover { background: #333; }
+
+  /* Main grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  /* User list */
+  .user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 640px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .user-list::-webkit-scrollbar { width: 5px; }
+  .user-list::-webkit-scrollbar-track { background: transparent; }
+  .user-list::-webkit-scrollbar-thumb { background: var(--border-1); border-radius: 3px; }
+
+  .user-row {
+    padding: 13px 15px;
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .user-row:hover { border-color: var(--border-2); background: var(--bg-hover); }
+  .user-row.is-selected {
+    border-color: var(--text-1);
+    background: #fff;
+  }
+
+  .user-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .user-info { min-width: 0; flex: 1; }
+  .user-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    color: var(--text-1);
+  }
+  .user-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    margin: 2px 0;
+  }
+  .user-email {
+    font-size: 12px;
+    color: var(--text-3);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-4);
+    transition: all 0.12s;
+  }
+  .icon-btn i { font-size: 15px; }
+  .icon-btn:hover { background: var(--bg-3); color: var(--text-1); border-color: var(--border-1); }
+  .icon-btn.danger:hover { color: var(--text-1); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    border: 1.5px solid var(--border-1);
+    background: var(--bg-2);
+    color: var(--text-2);
+  }
+  .chip i { font-size: 11px; }
+  /* All chip variants map to same wireframe style — differentiated only by pattern */
+  .chip-super  { background: var(--bg-3); border-style: solid; border-width: 1.5px; }
+  .chip-admin  { background: var(--bg-2); border-style: dashed; }
+  .chip-member { background: var(--bg-2); border-color: var(--border-1); }
+  .chip-pending{ background: var(--bg-2); border-style: dotted; border-color: var(--border-2); }
+  .chip-org    { background: var(--bg-2); border-color: var(--border-1); }
+  .chip-dept   { background: var(--bg-2); border-color: var(--border-1); }
+  .chip-group  { background: var(--bg-2); border-color: var(--border-1); }
+
+  /* Permission panel */
+  .perm-context {
+    padding: 12px 14px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+  }
+  .perm-context .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .perm-context .row span:first-child { color: var(--text-3); }
+  .perm-context .row span:last-child {
+    font-weight: 500;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .form-row { margin-bottom: 12px; }
+  .form-row.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-3);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .input-full, textarea, select { width: 100%; }
+  textarea {
+    resize: vertical;
+    min-height: 56px;
+    line-height: 1.6;
+  }
+
+  /* Action chips */
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .action-chip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 8px;
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    cursor: pointer;
+    background: #fff;
+    justify-content: center;
+    color: var(--text-2);
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .action-chip:hover { background: var(--bg-3); border-color: var(--border-2); }
+  .action-chip.is-checked {
+    border-color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text-1);
+  }
+  .action-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .action-chip i { font-size: 13px; }
+
+  /* Inline permission box */
+  .perm-box {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--border-1);
+  }
+  .perm-box .form-buttons { justify-content: flex-end; }
+
+  .form-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-3);
+    font-size: 13px;
+  }
+  .empty i {
+    font-size: 36px;
+    color: var(--text-4);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* Permission list */
+  .perm-list {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--border-1);
+  }
+  .perm-list-title {
+    font-size: 10px;
+    color: var(--text-3);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .perm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .perm-item-info { min-width: 0; flex: 1; font-size: 12px; }
+  .perm-item code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .perm-item code.muted { color: var(--text-4); margin-left: 4px; }
+  .actions-mini {
+    display: flex;
+    gap: 3px;
+    margin-top: 5px;
+    flex-wrap: wrap;
+  }
+  .actions-mini span {
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--bg-3);
+    font-size: 10px;
+    color: var(--text-2);
+    border: 1px solid var(--border-1);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-overlay.is-open { display: flex; }
+  .modal {
+    background: #fff;
+    border: 1.5px solid var(--border-2);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .modal h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .modal p.sub {
+    margin: 0 0 18px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Role & Permission Matrix Modal */
+  .modal-role {
+    background: #fff;
+    border: 1.5px solid var(--border-2);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .modal-role-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px 24px 18px;
+    border-bottom: 1.5px solid var(--border-1);
+    flex-shrink: 0;
+  }
+  .modal-role-header h3 {
+    margin: 0 0 3px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .modal-role-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .modal-role-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .role-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    border-right: 1.5px solid var(--border-1);
+    overflow-y: auto;
+    padding: 10px 0;
+    background: var(--bg-2);
+  }
+  .role-sidebar-section {
+    padding: 7px 14px 3px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-4);
+  }
+  .role-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .role-sidebar-item:hover { background: var(--bg-3); }
+  .role-sidebar-item.is-active {
+    background: #fff;
+    border-left-color: var(--text-1);
+  }
+  .role-sidebar-item .role-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    background: var(--bg-3);
+    border: 1px solid var(--border-1);
+    color: var(--text-2);
+  }
+  .role-sidebar-item.is-active .role-icon {
+    background: var(--text-1);
+    color: #fff;
+    border-color: var(--text-1);
+  }
+  .role-sidebar-item .role-meta { flex: 1; min-width: 0; }
+  .role-sidebar-item .role-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .role-sidebar-item .role-slug {
+    font-size: 10px;
+    color: var(--text-4);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .role-sidebar-drop {
+    margin: 5px 10px;
+    padding: 16px 10px;
+    border: 1.5px dashed var(--border-1);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-4);
+    background: #fff;
+  }
+  .role-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px;
+  }
+  .role-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .role-detail-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 3px;
+  }
+  .role-detail-slug {
+    font-size: 11px;
+    color: var(--text-4);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .role-detail-badge {
+    font-size: 11px;
+    color: var(--text-3);
+    padding: 3px 9px;
+    background: var(--bg-2);
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    white-space: nowrap;
+  }
+  .role-detail-desc {
+    font-size: 12px;
+    color: var(--text-2);
+    margin: 0 0 18px;
+    padding: 11px 14px;
+    background: var(--bg-2);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-1);
+    line-height: 1.6;
+  }
+  .perm-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .perm-matrix-table th {
+    text-align: left;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-4);
+    border-bottom: 1.5px solid var(--border-1);
+    background: var(--bg-2);
+  }
+  .perm-matrix-table th:not(:first-child) {
+    text-align: center;
+    width: 72px;
+  }
+  .perm-matrix-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-1);
+    color: var(--text-2);
+  }
+  .perm-matrix-table td:not(:first-child) { text-align: center; }
+  .perm-matrix-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .perm-matrix-table tr:last-child td { border-bottom: none; }
+  .perm-matrix-table tr:hover td { background: var(--bg-2); }
+  .perm-check { color: var(--text-1); font-size: 15px; }
+  .perm-dash  { color: var(--border-1); font-size: 15px; }
+
+  /* Clickable chips */
+  .chip-clickable {
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .chip-clickable:hover {
+    border-color: var(--text-1);
+    background: var(--bg-3);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    padding: 10px 18px;
+    background: #fff;
+    border: 1.5px solid var(--border-2);
+    color: var(--text-1);
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .toast.is-show { opacity: 1; transform: translateY(0); }
+  .toast.is-error { border-style: dashed; color: var(--text-2); }
+
+  /* Reference */
+  .ref-section { margin-bottom: 24px; }
+  .ref-label {
+    font-size: 10px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 0 0 12px;
+  }
+  .ref-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ref-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    font-size: 12px;
+    background: var(--bg-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-2);
+  }
+  .ref-chip code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+  }
+
+  /* Selectable chips */
+  .select-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .select-chip {
+    position: relative;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    font-size: 12px;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-2);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+  .select-chip:hover { border-color: var(--border-2); background: var(--bg-2); color: var(--text-1); }
+  .select-chip code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-4);
+  }
+  .select-chip.is-selected {
+    border-color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text-1);
+    font-weight: 500;
+  }
+  .select-chip.is-selected code { color: var(--text-3); }
+  .select-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  /* Sub-labels */
+  .sub-label {
+    font-size: 10px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0 0 8px;
+  }
+  .ref-list {
+    font-size: 13px;
+    line-height: 1.9;
+    padding-left: 22px;
+    margin: 0;
+    color: var(--text-2);
+  }
+  .ref-list strong { font-weight: 500; color: var(--text-1); }
+  .ref-list code {
+    background: var(--bg-2);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .ref-note {
+    font-size: 12px;
+    color: var(--text-2);
+    padding: 14px 16px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+    margin-top: 18px;
+    line-height: 1.7;
+  }
+  .ref-note code {
+    background: var(--bg-3);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-2);
+  }
+
+  /* Branding */
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .brand-full { grid-column: 1 / -1; }
+  .brand-field { margin-bottom: 14px; }
+  .brand-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-2);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .brand-hint {
+    font-size: 11px;
+    color: var(--text-4);
+    margin: 5px 0 0;
+    line-height: 1.5;
+  }
+  .brand-card {
+    padding: 16px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--border-1);
+    border-radius: var(--radius-md);
+  }
+  .brand-upload-preview {
+    height: 120px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-4);
+    font-size: 11px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-3);
+    border: 1.5px dashed var(--border-2);
+  }
+  .brand-size-toggle { display: flex; gap: 5px; }
+  .brand-size-toggle button {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-1);
+    background: #fff;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .brand-size-toggle button:hover { color: var(--text-2); }
+  .brand-size-toggle button.is-active {
+    border-color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text-1);
+    font-weight: 500;
+  }
+  .brand-size-toggle .size-hint {
+    color: var(--text-4);
+    font-size: 10px;
+    margin-left: 3px;
+  }
+
+  /* Switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 21px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--bg-3);
+    border: 1.5px solid var(--border-2);
+    border-radius: var(--radius-pill);
+    transition: 0.2s;
+  }
+  .switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 13px;
+    width: 13px;
+    left: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--text-3);
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .switch input:checked + .switch-slider { background: var(--text-1); border-color: var(--text-1); }
+  .switch input:checked + .switch-slider:before { transform: translate(16px, -50%); background: #fff; }
+
+  .logo-box {
+    width: 72px;
+    height: 72px;
+    background: var(--bg-3);
+    border: 2px dashed var(--border-2);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--border-1);
+  }
+  .pagination button {
+    min-width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-1);
+    background: transparent;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .pagination button:hover { border-color: var(--border-2); color: var(--text-1); }
+  .pagination button.is-active { background: var(--bg-3); color: var(--text-1); border-color: var(--text-1); font-weight: 500; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; }
+    .brand-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .app { padding: 16px 14px 40px; }
+    .header { height: 140px; }
+    .header-title { font-size: 24px; }
+    .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row.two-col { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .search { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wf-badge">Wireframe</div>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-shield"><i class="ti ti-shield-check"></i></div>
+    <h1 class="header-title">Bảng quản trị</h1>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card">
+      <p class="stat-label"><i class="ti ti-users"></i>Total user</p>
+      <p class="stat-value" id="stat-total">7</p>
+      <p class="stat-delta">+2 trong tuần này</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label"><i class="ti ti-user-check"></i>Active user</p>
+      <p class="stat-value" id="stat-active">6</p>
+      <p class="stat-delta">86% tổng số</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label"><i class="ti ti-crown"></i>Super admins</p>
+      <p class="stat-value" id="stat-admins">2</p>
+      <p class="stat-delta muted">Ổn định</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label"><i class="ti ti-clock"></i>Pending</p>
+      <p class="stat-value" id="stat-pending">1</p>
+      <p class="stat-delta warn">Chờ duyệt</p>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab is-active" data-tab="users"><i class="ti ti-users"></i>Người dùng</button>
+    <button class="tab" data-tab="brand"><i class="ti ti-palette"></i>Thương hiệu</button>
+  </nav>
+
+  <!-- TAB: USERS -->
+  <div id="pane-users" class="pane">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Tài khoản</h2>
+        <p class="section-sub">Quản lý user và cấp quyền chi tiết trên từng miền tài nguyên</p>
+        <div class="toolbar">
+          <div class="search">
+            <i class="ti ti-search"></i>
+            <input type="text" id="search-input" placeholder="Tìm theo tên, email..." />
+          </div>
+          <select id="filter-type">
+            <option value="all">Tất cả loại</option>
+            <option value="user">Người dùng</option>
+            <option value="org">Tổ chức</option>
+            <option value="dept">Phòng ban</option>
+            <option value="group">Nhóm</option>
+          </select>
+          <button class="btn primary" id="add-user-btn">
+            <i class="ti ti-user-plus"></i>Thêm user
+          </button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="user-list" id="user-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: BRANDING -->
+  <div id="pane-brand" class="pane" style="display:none;">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ti ti-palette" style="margin-right:7px;"></i>Thương hiệu & white-label</h2>
+        <p class="section-sub">Tuỳ chỉnh giao diện instance (logo, tên, nền).</p>
+      </div>
+
+      <div class="brand-grid">
+        <div class="brand-field">
+          <label>Tên app ngắn</label>
+          <input type="text" class="input-full" value="AIWS" />
+        </div>
+        <div class="brand-field">
+          <label>Tên sản phẩm / agent</label>
+          <input type="text" class="input-full" value="AIWS" />
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Khẩu hiệu trên tab trình duyệt</label>
+          <input type="text" class="input-full" value="DPG AI Workspace" />
+          <p class="brand-hint">Hiển thị sau tên ngắn trên tiêu đề tab. Để trống để chỉ dùng tên sản phẩm.</p>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Tên công ty hoặc tổ chức</label>
+          <input type="text" class="input-full" value="Dat Phuong Group" />
+        </div>
+
+        <div class="brand-field">
+          <label>Trang chủ — tiêu đề (dòng 1)</label>
+          <input type="text" class="input-full" value="Welcome to" />
+          <p class="brand-hint">Chữ chính trên màn hình chào.</p>
+        </div>
+        <div class="brand-field">
+          <label>Trang chủ — tiêu đề phụ (dòng 2)</label>
+          <input type="text" class="input-full" value="DAT PHUONG AI WORKSPACE" />
+          <p class="brand-hint">Chữ mờ phía dưới tiêu đề chính.</p>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Logo</label>
+          <p class="brand-hint" style="margin: 0 0 10px;">URL HTTPS hoặc tải lên — tối đa 2 MB.</p>
+          <div class="brand-card" style="display:flex; gap:14px; align-items:center;">
+            <div class="logo-box">DPG</div>
+            <div style="flex:1; min-width: 0;">
+              <input type="text" class="input-full" value="/branding/files/4b0942ce-f51b-4f2d-a8cb-922be2271301.png" style="margin-bottom:8px; font-family: 'JetBrains Mono', monospace; font-size: 11px;" />
+              <div style="display:flex; gap:7px;">
+                <button class="btn"><i class="ti ti-upload"></i>Tải ảnh lên</button>
+                <button class="btn ghost">Xóa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Hiển thị logo</label>
+          <div class="brand-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+            <div>
+              <p class="brand-hint" style="margin:0 0 8px;">Kích thước trong sidebar</p>
+              <div class="brand-size-toggle">
+                <button>Nhỏ<span class="size-hint">24px</span></button>
+                <button class="is-active">Vừa<span class="size-hint">32px</span></button>
+                <button>Lớn<span class="size-hint">40px</span></button>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; max-width: 300px;">
+              <div>
+                <p style="font-size:12px; margin:0; color: var(--text-2);">Hiện tên ứng dụng cạnh logo</p>
+                <p class="brand-hint" style="margin:3px 0 0;">Ẩn nếu logo đã bao gồm tên thương hiệu.</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="switch-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Nền màn hình chờ / sleep</label>
+          <p class="brand-hint" style="margin:0 0 8px;">Hiển thị khi màn sleep toàn màn hình.</p>
+          <div class="brand-upload-preview">Preview ảnh nền sleep</div>
+          <div style="display:flex; gap:7px;">
+            <button class="btn"><i class="ti ti-upload"></i>Tải ảnh lên</button>
+            <button class="btn ghost">Xóa</button>
+          </div>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Nền workspace</label>
+          <p class="brand-hint" style="margin:0 0 8px;">Nền mờ phía sau workspace chính.</p>
+          <div class="brand-upload-preview">Preview workspace</div>
+          <div style="display:flex; gap:7px;">
+            <button class="btn"><i class="ti ti-upload"></i>Tải ảnh lên</button>
+            <button class="btn ghost">Xóa</button>
+          </div>
+        </div>
+
+        <div class="brand-field brand-full">
+          <label>Nền trang đăng nhập</label>
+          <p class="brand-hint" style="margin:0 0 8px;">Nền toàn trang khi đăng nhập.</p>
+          <div class="brand-upload-preview">Preview login</div>
+          <div style="display:flex; gap:7px;">
+            <button class="btn"><i class="ti ti-upload"></i>Tải ảnh lên</button>
+            <button class="btn ghost">Xóa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons" style="border-top: 1.5px solid var(--border-1); padding-top: 18px; margin-top: 18px;">
+        <button class="btn primary" id="brand-save"><i class="ti ti-device-floppy"></i>Lưu chính sách</button>
+        <button class="btn ghost" id="brand-reset">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal: Add user -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <h3>Thêm user mới</h3>
+    <p class="sub">Tạo tài khoản và gán vai trò ban đầu. User sẽ nhận email kích hoạt.</p>
+    <div class="form-row">
+      <label class="label">Tên hiển thị</label>
+      <input type="text" class="input-full" id="new-name" placeholder="Nguyễn Văn A" />
+    </div>
+    <div class="form-row">
+      <label class="label">Email</label>
+      <input type="email" class="input-full" id="new-email" placeholder="user@company.com" />
+    </div>
+    <div class="form-row two-col">
+      <div>
+        <label class="label">Vai trò</label>
+        <select id="new-role">
+          <option value="member">Thành viên</option>
+          <option value="admin">Quản trị</option>
+          <option value="super">Siêu quản trị</option>
+          <option value="guest">Khách</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">Trạng thái</label>
+        <select id="new-status">
+          <option value="active">Hoạt động</option>
+          <option value="pending">Chờ duyệt</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row two-col">
+      <div>
+        <label class="label">Tổ chức</label>
+        <input type="text" class="input-full" id="new-org" placeholder="Đạt Phương" />
+      </div>
+      <div>
+        <label class="label">Phòng ban</label>
+        <input type="text" class="input-full" id="new-dept" placeholder="Tech" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="label">Nhóm trực thuộc</label>
+      <input type="text" class="input-full" id="new-group" placeholder="Core" />
+    </div>
+    <div class="form-buttons">
+      <button class="btn primary" id="create-user">Tạo user</button>
+      <button class="btn ghost" id="cancel-user">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-role">
+  <div class="modal-role">
+    <div class="modal-role-header">
+      <div>
+        <h3>Vai trò &amp; Ma trận quyền</h3>
+        <p>Tạo và cấu hình mẫu vai trò. Super admin định nghĩa mẫu; chủ tổ chức gán vai trò đã bật cho thành viên.</p>
+      </div>
+      <button class="icon-btn" id="close-role-modal" style="margin-top:2px;flex-shrink:0;"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-role-body">
+      <div class="role-sidebar" id="role-sidebar"></div>
+      <div class="role-content" id="role-content"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // ===== Data =====
+  const users = [
+    { id: '3d3294f6', name: 'cuongpt', email: 'cuongpt@datphuong.vn', role: 'super', org: 'Đạt Phương', dept: 'Tech', group: 'Core', status: 'active', perms: [
+      { domain: 'workspace', pattern: '*', actions: ['read','write','manage'] },
+      { domain: 'settings', pattern: '*', actions: ['read','write','manage'] }
+    ]},
+    { id: '24e5a050', name: 'John Doe', email: 'johndoe@gmail.com', role: 'admin', org: 'Personal', dept: '', group: '', status: 'active', perms: [
+      { domain: 'data', pattern: 'workspace/sales/*', actions: ['read'] }
+    ]},
+    { id: '8f1b2c33', name: 'Mai Linh', email: 'mailinh@datphuong.vn', role: 'member', org: 'Đạt Phương', dept: 'Marketing', group: 'Growth', status: 'active', perms: [] },
+    { id: '7a90df21', name: 'Trần Hùng', email: 'hung.tran@datphuong.vn', role: 'member', org: 'Đạt Phương', dept: 'Tech', group: 'Backend', status: 'active', perms: [
+      { domain: 'agent', pattern: 'support-bot', actions: ['read','execute'] }
+    ]},
+    { id: 'b2c4e5f6', name: 'Lê Phương', email: 'phuong.le@gmail.com', role: 'pending', org: '', dept: '', group: '', status: 'pending', perms: [] },
+    { id: 'c33ad9e1', name: 'Quang Minh', email: 'minh.q@datphuong.vn', role: 'super', org: 'Đạt Phương', dept: 'Tech', group: 'Core', status: 'active', perms: [
+      { domain: 'billing', pattern: '*', actions: ['read','write'] }
+    ]},
+    { id: 'e7f8a9b0', name: 'Ngọc Anh', email: 'anh.ngoc@datphuong.vn', role: 'admin', org: 'Đạt Phương', dept: 'HR', group: 'Ops', status: 'active', perms: [] }
+  ];
+
+  const domains = [
+    ['workspace','Không gian làm việc'],['agent','Agent'],['tool','Công cụ'],
+    ['action','Hành động'],['connector','Connector'],['data','Dữ liệu'],
+    ['resource_scope','Phạm vi tài nguyên'],['session','Phiên'],
+    ['marketplace','Marketplace'],['deployment','Triển khai'],['channel','Kênh'],
+    ['tunnel','Tunnel'],['file','Tệp'],['sandbox','Sandbox'],
+    ['browser','Trình duyệt'],['console','Console'],
+    ['llm_provider','Nhà cung cấp LLM'],['model','Mô hình'],['memory','Bộ nhớ'],
+    ['project','Dự án workspace'],['task','Tác vụ'],['notification','Thông báo'],
+    ['billing','Thanh toán'],['settings','Cài đặt'],['integrations','Tích hợp'],
+    ['skill','Kỹ năng (skill)']
+  ];
+
+  const actions = [
+    ['read','Đọc','ti-eye'],
+    ['write','Ghi','ti-pencil'],
+    ['execute','Thực thi','ti-player-play'],
+    ['delete','Xóa','ti-trash'],
+    ['manage','Quản lý','ti-settings']
+  ];
+
+  const subjectTypes = [
+    ['user','Người dùng'],['group','Nhóm'],['org','Tổ chức / nhóm'],['dept','Phòng ban']
+  ];
+
+  // ===== Role templates & permission matrix =====
+  const roleTemplates = [
+    {
+      slug: 'super_admin',
+      name: 'Siêu quản trị viên',
+      type: 'system',
+      icon: 'ti-crown',
+      desc: 'Siêu quản trị viên có toàn quyền trên toàn bộ nền tảng, bao gồm quản lý người dùng, cấu hình hệ thống và phân quyền.',
+      badge: 'Chỉ xem — vai trò tích hợp sẵn',
+      matrix: {
+        'access-policies.*': ['read','write','execute','delete','manage'],
+        'accounts.*':        ['read','write','execute','delete','manage'],
+        'agent.*':           ['read','write','execute','delete','manage'],
+        'billing.*':         ['read','write','execute','delete','manage'],
+        'browser.*':         ['read','write','execute','delete','manage'],
+        'connector.*':       ['read','write','execute','delete','manage'],
+        'console.*':         ['read','write','execute','delete','manage'],
+        'llm-provider.*':    ['read','write','execute','delete','manage'],
+        'organizations.*':   ['read','write','execute','delete','manage'],
+        'platform.*':        ['read','write','execute','delete','manage'],
+        'resource.*':        ['read','write','execute','delete','manage'],
+        'role-templates.*':  ['read','write','execute','delete','manage'],
+        'roles.*':           ['read','write','execute','delete','manage'],
+        'settings.*':        ['read','write','execute','delete','manage'],
+        'users.*':           ['read','write','execute','delete','manage'],
+        'workspace.*':       ['read','write','execute','delete','manage'],
+      }
+    },
+    {
+      slug: 'admin',
+      name: 'Quản trị viên',
+      type: 'system',
+      icon: 'ti-shield',
+      desc: 'Quản trị viên có thể quản lý người dùng, tổ chức và cấu hình trong phạm vi được phân công. Không thể thay đổi cài đặt hệ thống toàn cục.',
+      badge: 'Chỉ xem — vai trò tích hợp sẵn',
+      matrix: {
+        'accounts.*':      ['read','write','execute','delete','manage'],
+        'agent.*':         ['read','write','execute','delete','manage'],
+        'browser.*':       ['read','write','execute'],
+        'connector.*':     ['read','write'],
+        'organizations.*': ['read','write','manage'],
+        'resource.*':      ['read','write','execute','delete'],
+        'roles.*':         ['read'],
+        'settings.*':      ['read','write'],
+        'users.*':         ['read','write','manage'],
+        'workspace.*':     ['read','write','execute','delete','manage'],
+      }
+    },
+    {
+      slug: 'manager',
+      name: 'Manager',
+      type: 'org',
+      icon: 'ti-briefcase',
+      desc: 'Manager quản lý nhóm và dự án trong tổ chức. Có thể mời thành viên, phân công nhiệm vụ và xem báo cáo.',
+      badge: 'Vai trò tổ chức',
+      matrix: {
+        'agent.*':      ['read','write','execute'],
+        'resource.*':   ['read','write','execute'],
+        'users.*':      ['read','write'],
+        'workspace.*':  ['read','write','execute','manage'],
+      }
+    },
+    {
+      slug: 'leader',
+      name: 'Leader',
+      type: 'org',
+      icon: 'ti-users-group',
+      desc: 'Leader dẫn dắt một nhóm nhỏ trong phòng ban. Có thể xem và điều phối công việc của nhóm.',
+      badge: 'Vai trò tổ chức',
+      matrix: {
+        'agent.*':     ['read','execute'],
+        'resource.*':  ['read','write'],
+        'workspace.*': ['read','write','execute'],
+      }
+    }
+  ];
+
+  const matrixActions = [
+    ['read','Đọc'],['write','Ghi'],['execute','Thực Thi'],['delete','Xóa'],['manage','Quản Lý']
+  ];
+
+  let activeRoleSlug = 'super_admin';
+
+  function openRoleModal() {
+    renderRoleSidebar();
+    renderRoleContent(activeRoleSlug);
+    $('modal-role').classList.add('is-open');
+  }
+
+  function renderRoleSidebar() {
+    const sidebar = $('role-sidebar');
+    const systemRoles = roleTemplates.filter(r => r.type === 'system');
+    const orgRoles    = roleTemplates.filter(r => r.type === 'org');
+
+    let html = '';
+    if (systemRoles.length) {
+      html += `<div class="role-sidebar-section">Vai trò hệ thống</div>`;
+      systemRoles.forEach(r => {
+        html += `<div class="role-sidebar-item ${r.slug === activeRoleSlug ? 'is-active' : ''}" data-role="${r.slug}">
+          <div class="role-icon"><i class="ti ${r.icon}"></i></div>
+          <div class="role-meta">
+            <div class="role-name">${r.name}</div>
+            <div class="role-slug">${r.slug}</div>
+          </div>
+        </div>`;
+      });
+    }
+    if (orgRoles.length) {
+      html += `<div class="role-sidebar-section" style="margin-top:8px;">Tổ chức (2)</div>`;
+      orgRoles.forEach(r => {
+        html += `<div class="role-sidebar-item ${r.slug === activeRoleSlug ? 'is-active' : ''}" data-role="${r.slug}">
+          <div class="role-icon"><i class="ti ${r.icon}"></i></div>
+          <div class="role-meta">
+            <div class="role-name">${r.name}</div>
+            <div class="role-slug">${r.slug}</div>
+          </div>
+        </div>`;
+      });
+      html += `<div class="role-sidebar-section" style="margin-top:8px;">Phòng ban (0)</div>`;
+      html += `<div class="role-sidebar-drop">Kéo vai trò vào đây</div>`;
+      html += `<div class="role-sidebar-section" style="margin-top:8px;">Nhóm (0)</div>`;
+      html += `<div class="role-sidebar-drop">Kéo vai trò vào đây</div>`;
+    }
+
+    sidebar.innerHTML = html;
+    sidebar.querySelectorAll('[data-role]').forEach(item => {
+      item.addEventListener('click', () => {
+        activeRoleSlug = item.dataset.role;
+        renderRoleSidebar();
+        renderRoleContent(activeRoleSlug);
+      });
+    });
+  }
+
+  function renderRoleContent(slug) {
+    const role = roleTemplates.find(r => r.slug === slug);
+    if (!role) return;
+    const content = $('role-content');
+    const rows = Object.entries(role.matrix).map(([res, allowed]) => {
+      const cols = matrixActions.map(([act]) =>
+        allowed.includes(act)
+          ? `<td><i class="ti ti-circle-check perm-check"></i></td>`
+          : `<td><span class="perm-dash">—</span></td>`
+      ).join('');
+      return `<tr><td>${res}</td>${cols}</tr>`;
+    }).join('');
+
+    content.innerHTML = `
+      <div class="role-detail-header">
+        <div>
+          <div class="role-detail-title">${role.name}</div>
+          <div class="role-detail-slug">${role.slug}</div>
+        </div>
+        <div class="role-detail-badge">${role.badge}</div>
+      </div>
+      <div class="role-detail-desc">${role.desc}</div>
+      <table class="perm-matrix-table">
+        <thead>
+          <tr>
+            <th>Quyền</th>
+            ${matrixActions.map(([,l]) => `<th>${l}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  let selectedId = '3d3294f6';
+  let searchQ = '';
+  let isExpanded = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  // ===== User chips =====
+  function roleChip(role) {
+    if (role === 'super')   return '<span class="chip chip-super chip-clickable" data-open-role="super_admin"><i class="ti ti-crown"></i>Siêu QT</span>';
+    if (role === 'admin')   return '<span class="chip chip-admin chip-clickable" data-open-role="admin"><i class="ti ti-shield"></i>Quản trị</span>';
+    if (role === 'pending') return '<span class="chip chip-pending chip-clickable" data-open-role="admin"><i class="ti ti-clock"></i>Chờ duyệt</span>';
+    return '<span class="chip chip-member chip-clickable" data-open-role="admin"><i class="ti ti-user"></i>Thành viên</span>';
+  }
+  function userChips(u) {
+    const parts = [roleChip(u.role)];
+    if (u.org)   parts.push(`<span class="chip chip-org"><i class="ti ti-building"></i>${u.org}</span>`);
+    if (u.dept)  parts.push(`<span class="chip chip-dept"><i class="ti ti-briefcase"></i>${u.dept}</span>`);
+    if (u.group) parts.push(`<span class="chip chip-group"><i class="ti ti-users-group"></i>${u.group}</span>`);
+    return parts.join('');
+  }
+
+  function renderPermInlineHtml(u) {
+    if (!u) return '';
+    return `
+      <div class="perm-box">
+        <div class="form-row">
+          <label class="label">Miền tài nguyên</label>
+          <div class="select-chips perm-domain" role="radiogroup" aria-label="Miền tài nguyên">
+            ${domains.map(([v,l], idx) => `
+              <label class="select-chip ${idx === 0 ? 'is-selected' : ''}">
+                <input type="radio" name="perm-domain" value="${v}" ${idx === 0 ? 'checked' : ''} />
+                <code>${v}</code>
+                <span>${l}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="label">Mẫu tài nguyên <span style="color: var(--text-4); text-transform: none;">(tuỳ chọn)</span></label>
+          <input type="text" class="perm-pattern input-full" placeholder="vd. workspace/sales/* hoặc để trống" />
+        </div>
+
+        <div class="form-row">
+          <label class="label">Hành động</label>
+          <div class="select-chips perm-actions" aria-label="Hành động">
+            ${actions.map(([v,l]) => `
+              <label class="select-chip" data-action="${v}">
+                <input type="checkbox" value="${v}" />
+                <span>${l}</span>
+                <code>(${v})</code>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="label">Ghi chú</label>
+          <textarea class="perm-note input-full" placeholder="Lý do cấp quyền (audit log)..."></textarea>
+        </div>
+
+        <div class="form-buttons">
+          <button class="btn primary perm-add"><i class="ti ti-plus"></i>Thêm cấp quyền</button>
+          <button class="btn ghost perm-cancel">Hủy</button>
+        </div>
+
+        <div class="perm-list">
+          <p class="perm-list-title">Quyền hiện có (${u.perms.length})</p>
+          ${u.perms.length === 0
+            ? '<p style="font-size: 12px; color: var(--text-4); margin: 0;">Chưa có quyền nào được cấp.</p>'
+            : u.perms.map((p, i) => `
+              <div class="perm-item">
+                <div class="perm-item-info">
+                  <code>${p.domain}</code>${p.pattern !== '*' ? '<code class="muted">' + p.pattern + '</code>' : ''}
+                  <div class="actions-mini">
+                    ${p.actions.map(a => `<span>${a}</span>`).join('')}
+                  </div>
+                </div>
+                <button class="icon-btn danger" data-revoke="${i}" title="Thu hồi"><i class="ti ti-x"></i></button>
+              </div>
+            `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== Render user list =====
+  function renderUserList() {
+    const list = $('user-list');
+    let one = null;
+    if (searchQ) {
+      const q = searchQ;
+      one = users.find(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) || null;
+      if (one && selectedId !== one.id) {
+        selectedId = one.id;
+        isExpanded = false;
+      }
+    } else {
+      one = users.find(u => u.id === selectedId) || users[0] || null;
+      if (one && selectedId !== one.id) selectedId = one.id;
+    }
+
+    if (!one) {
+      list.innerHTML = '<div class="empty"><i class="ti ti-mood-empty"></i>Không tìm thấy user nào</div>';
+      return;
+    }
+
+    const u = one;
+    list.innerHTML = `
+      <div class="user-row ${u.id === selectedId ? 'is-selected' : ''}" data-id="${u.id}">
+        <div class="user-top">
+          <div class="user-info">
+            <p class="user-name">${u.name}</p>
+            <p class="user-id">${u.id}...</p>
+            <p class="user-email">${u.email}</p>
+          </div>
+          <div class="row-actions">
+            <button class="icon-btn" title="Sửa" data-act="edit" data-id="${u.id}"><i class="ti ti-edit"></i></button>
+            <button class="icon-btn danger" title="Xóa" data-act="del" data-id="${u.id}"><i class="ti ti-trash"></i></button>
+          </div>
+        </div>
+        <div class="chips">${userChips(u)}</div>
+        ${isExpanded ? renderPermInlineHtml(u) : ''}
+      </div>
+    `;
+
+    const rowEl = list.querySelector('.user-row');
+    if (rowEl) {
+      rowEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-act]')) return;
+        const roleChipEl = e.target.closest('[data-open-role]');
+        if (roleChipEl) {
+          activeRoleSlug = roleChipEl.dataset.openRole;
+          openRoleModal();
+          return;
+        }
+        const id = rowEl.dataset.id;
+        if (selectedId !== id) {
+          selectedId = id;
+          isExpanded = false;
+        } else {
+          isExpanded = !isExpanded;
+        }
+        renderUserList();
+      });
+    }
+    list.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        const u = users.find(x => x.id === btn.dataset.id);
+        if (act === 'edit') showToast('Mở form sửa: ' + u.name);
+        if (act === 'del') {
+          if (confirm('Xóa user ' + u.name + '?')) {
+            const idx = users.findIndex(x => x.id === u.id);
+            users.splice(idx, 1);
+            if (selectedId === u.id) {
+              selectedId = users[0] ? users[0].id : null;
+              isExpanded = false;
+            }
+            updateStats();
+            renderUserList();
+            showToast('Đã xóa user ' + u.name);
+          }
+        }
+      });
+    });
+
+  const box = list.querySelector('.perm-box');
+  if (!box) return;
+
+    const domainWrap = box.querySelector('.perm-domain');
+    if (domainWrap) {
+      const refreshDomainUI = () => {
+        domainWrap.querySelectorAll('.select-chip').forEach(chip => {
+          const r = chip.querySelector('input[type="radio"]');
+          chip.classList.toggle('is-selected', !!(r && r.checked));
+        });
+      };
+      domainWrap.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('input[type="radio"]')) refreshDomainUI();
+      });
+      refreshDomainUI();
+    }
+
+    const actionsWrap = box.querySelector('.perm-actions');
+    if (actionsWrap) {
+      const refreshActionsUI = () => {
+        actionsWrap.querySelectorAll('.select-chip').forEach(chip => {
+          const cb = chip.querySelector('input[type="checkbox"]');
+          chip.classList.toggle('is-selected', !!(cb && cb.checked));
+        });
+      };
+      actionsWrap.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('input[type="checkbox"]')) refreshActionsUI();
+      });
+      refreshActionsUI();
+    }
+
+    const addBtn = box.querySelector('.perm-add');
+    if (addBtn) addBtn.addEventListener('click', () => {
+      const u = users.find(x => x.id === selectedId);
+      if (!u) return;
+      const domain = (box.querySelector('input[name="perm-domain"]:checked') || {}).value;
+      const pattern = box.querySelector('.perm-pattern').value.trim() || '*';
+      const selected = Array.from(box.querySelectorAll('.perm-actions input[type="checkbox"]:checked')).map(i => i.value);
+      if (!domain) { showToast('Chọn miền tài nguyên', true); return; }
+      if (selected.length === 0) { showToast('Chọn ít nhất 1 hành động', true); return; }
+      u.perms.push({ domain, pattern, actions: selected });
+      renderUserList();
+      showToast('Đã thêm cấp quyền cho ' + u.name);
+    });
+
+    const cancelBtn = box.querySelector('.perm-cancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => {
+      const pat = box.querySelector('.perm-pattern');
+      const note = box.querySelector('.perm-note');
+      if (pat) pat.value = '';
+      if (note) note.value = '';
+      box.querySelectorAll('.perm-actions input[type="checkbox"]').forEach(cb => cb.checked = false);
+      const actionsWrap = box.querySelector('.perm-actions');
+      if (actionsWrap) {
+        actionsWrap.querySelectorAll('.select-chip').forEach(chip => chip.classList.remove('is-selected'));
+      }
+    });
+
+    box.querySelectorAll('[data-revoke]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!confirm('Thu hồi quyền này?')) return;
+        const u = users.find(x => x.id === selectedId);
+        if (!u) return;
+        u.perms.splice(parseInt(btn.dataset.revoke), 1);
+        renderUserList();
+        showToast('Đã thu hồi quyền');
+      });
+    });
+  }
+
+  function updateStats() {
+    $('stat-total').textContent   = users.length;
+    $('stat-active').textContent  = users.filter(u => u.status === 'active').length;
+    $('stat-admins').textContent  = users.filter(u => u.role === 'super').length;
+    $('stat-pending').textContent = users.filter(u => u.status === 'pending').length;
+  }
+
+  function renderPermPanel() { /* noop */ }
+  function renderReference() { /* removed */ }
+
+  let toastTimer;
+  function showToast(msg, isError) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.toggle('is-error', !!isError);
+    t.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('is-show'), 2400);
+  }
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      document.querySelectorAll('.pane').forEach(p => p.style.display = 'none');
+      $('pane-' + tab.dataset.tab).style.display = '';
+    });
+  });
+
+  document.querySelectorAll('.brand-size-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    });
+  });
+  $('brand-save').addEventListener('click', () => showToast('Đã lưu chính sách thương hiệu'));
+  $('brand-reset').addEventListener('click', () => showToast('Đã đặt lại về mặc định'));
+
+  $('search-input').addEventListener('input', (e) => {
+    searchQ = e.target.value.toLowerCase();
+    renderUserList();
+  });
+  $('filter-type').addEventListener('change', (e) => {
+    showToast('Đã lọc: ' + e.target.options[e.target.selectedIndex].text);
+  });
+
+  $('add-user-btn').addEventListener('click', () => $('modal-add').classList.add('is-open'));
+  $('cancel-user').addEventListener('click', () => $('modal-add').classList.remove('is-open'));
+  $('modal-add').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-add') $('modal-add').classList.remove('is-open');
+  });
+  $('create-user').addEventListener('click', () => {
+    const name = $('new-name').value.trim();
+    const email = $('new-email').value.trim();
+    if (!name || !email) { showToast('Nhập đầy đủ tên và email', true); return; }
+    const role = $('new-role').value;
+    const status = $('new-status').value;
+    const org = $('new-org').value.trim();
+    const dept = $('new-dept').value.trim();
+    const group = $('new-group').value.trim();
+    const newId = Math.random().toString(16).slice(2, 10);
+    users.unshift({
+      id: newId, name, email,
+      role: status === 'pending' ? 'pending' : role,
+      org, dept, group, status, perms: []
+    });
+    selectedId = newId;
+    ['new-name','new-email','new-org','new-dept','new-group'].forEach(id => $(id).value = '');
+    $('modal-add').classList.remove('is-open');
+    updateStats();
+    renderUserList();
+    showToast('Đã tạo user ' + name);
+  });
+
+  $('close-role-modal').addEventListener('click', () => $('modal-role').classList.remove('is-open'));
+  $('modal-role').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-role') $('modal-role').classList.remove('is-open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      $('modal-add').classList.remove('is-open');
+      $('modal-role').classList.remove('is-open');
+    }
+  });
+
+  updateStats();
+  if (!selectedId && users[0]) selectedId = users[0].id;
+  renderUserList();
+})();
+</script>
+
+</body>
+</html>
